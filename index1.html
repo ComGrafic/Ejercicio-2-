@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Curva dinámica coseno</title>
+    <h2>Alexander Marocho</h2>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f4f4f4;
+            font-family: Arial;
+        }
+
+        canvas {
+            border: 1px solid black;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h3>Curva Dinámica: y = cos(x)</h3>
+<h4>Alexander Marocho</h4>
+
+<canvas id="grafico" width="600" height="400"></canvas>
+
+<script>
+const canvas = document.getElementById("grafico");
+const ctx = canvas.getContext("2d");
+
+const width = canvas.width;
+const height = canvas.height;
+const scale = 40;
+
+let time = 0; //VARIABLE QUE HACE AVANZAR LA FUNCION 
+
+function draw() {
+
+    //lIMPIAR CAMVAS
+    ctx.clearRect(0, 0, width, height);
+
+    //DIBUJAR EJES 
+
+    ctx.beginPath();
+    ctx.moveTo(0, height / 2);
+    ctx.lineTo(width, height / 2);
+    ctx.moveTo(width / 2, 0);
+    ctx.lineTo(width / 2, height);
+    ctx.strokeStyle = "blue";
+    ctx.stroke();
+
+    //DIBUJAR FUNCION COSENO
+    ctx.beginPath();
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 2;
+
+    let firstPoint = true;
+
+    for (let x = -width/2; x < width/2; x++) {
+
+        let realX = x / scale;
+
+        // AQUI EL COSENO DINAMICO
+        let realY = Math.cos(realX + time);
+
+        let canvasX = width / 2 + x;
+        let canvasY = height / 2 - (realY * scale);
+
+        if (firstPoint) {
+            ctx.moveTo(canvasX, canvasY);
+            firstPoint = false;
+        } else {
+            ctx.lineTo(canvasX, canvasY);
+        }
+    }
+
+    ctx.stroke();
+}
+
+// ACTUALIZAR CADA SEGUNDO 
+
+setInterval(() => {
+    time += 0.8; // VELOCIDAD DE MOVIMIENTO 
+    draw();
+}, 1000);
+
+// PRIMERA EJECUCION
+draw();
+
+</script>
+
+</body>
+</html>
